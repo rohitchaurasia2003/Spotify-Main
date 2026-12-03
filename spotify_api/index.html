@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span>Stream Forecast</div>
+  <div class="api">
+    <span id="dot" class="dot"></span><span id="apiState">Connecting…</span>
+    <input id="apiUrl" value="http://localhost:8000" aria-label="API address" spellcheck="false">
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel form-panel">
+    <h1>How far will this song travel?</h1>
+    <p class="lede">Enter the song's details and get a predicted stream count from two blended models.</p>
+
+    <form id="form" novalidate>
+      <label class="field">Album
+        <input id="album" list="albums" placeholder="Start typing, e.g. ODDINARY" autocomplete="off" required>
+        <datalist id="albums"></datalist>
+        <small id="albumHint">Albums the model has seen give the sharpest results.</small>
+      </label>
+
+      <fieldset class="field">
+        <legend>Album type</legend>
+        <div class="chips" id="types"></div>
+      </fieldset>
+
+      <div class="row">
+        <label class="field">Release year
+          <input id="year" type="number" min="1900" max="2100" value="2022" required>
+        </label>
+        <label class="field">Length (seconds)
+          <input id="length" type="number" min="1" value="185" required>
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="lbl">Tempo <b id="bpmOut">128 bpm</b><em id="tempoTag" class="tag">Fast</em></span>
+        <input id="bpm" type="range" min="40" max="220" value="128">
+      </label>
+
+      <label class="field">
+        <span class="lbl">Average share of the song played <b id="playOut">72%</b></span>
+        <input id="played" type="range" min="0" max="100" step="0.5" value="72">
+      </label>
+
+      <button id="go" class="cta" type="submit">Predict streams</button>
+    </form>
+  </section>
+
+  <section class="panel result-panel" aria-live="polite">
+    <div id="empty" class="empty">
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p>Fill in the song details and press <strong>Predict streams</strong>.</p>
+    </div>
+
+    <div id="result" class="result" hidden>
+      <p class="small">Predicted streams</p>
+      <div class="big"><span id="bigNum">0</span><span class="unit">M</span></div>
+      <p id="albumNote" class="note"></p>
+
+      <div class="bars">
+        <div class="bar"><span>Blend</span><div class="track"><i id="bBlend" class="main"></i></div><b id="vBlend"></b></div>
+        <div class="bar"><span>Gradient boosting</span><div class="track"><i id="bGb"></i></div><b id="vGb"></b></div>
+        <div class="bar"><span>Random forest</span><div class="track"><i id="bRf"></i></div><b id="vRf"></b></div>
+      </div>
+      <p id="spread" class="note"></p>
+    </div>
+
+    <div id="error" class="error" role="alert" hidden></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
