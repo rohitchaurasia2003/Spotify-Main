@@ -2,6 +2,8 @@
 
 A FastAPI and HTML application that predicts a song's expected stream count using a blend of Gradient Boosting and Random Forest machine-learning models.
 
+**Deployed application:** [https://spotify-main-1.onrender.com](https://spotify-main-1.onrender.com)
+
 ## Features
 
 - Interactive song prediction interface
@@ -13,14 +15,13 @@ A FastAPI and HTML application that predicts a song's expected stream count usin
 ## Project Structure
 
 ```text
-spotify_api/
-  index.html       # Web interface
-  style.css        # Interface styles
-  script.js        # Frontend behavior
-  main.py          # FastAPI application
-  predictor.py     # Model loading and prediction logic
-  requirements.txt # Python dependencies
-  models/          # Serialized machine-learning models
+index.html       # Web interface
+style.css        # Interface styles
+script.js        # Frontend behavior
+main.py          # FastAPI application
+predictor.py     # Model loading and prediction logic
+requirements.txt # Python dependencies
+models/          # Serialized machine-learning models
 ```
 
 ## Requirements
@@ -35,7 +36,7 @@ From the project directory:
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-pip install -r spotify_api/requirements.txt
+pip install -r requirements.txt
 ```
 
 On Windows, activate the environment with:
@@ -47,7 +48,6 @@ venv\Scripts\activate
 ## Run the Application
 
 ```bash
-cd spotify_api
 uvicorn main:app --reload
 ```
 
